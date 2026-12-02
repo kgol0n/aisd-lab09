@@ -120,3 +120,32 @@ class SinglyLinkedList:
 
     def count_elements(self):
         return self.size
+
+
+class DoublyLinkedList(SinglyLinkedList):
+    def add_at_beginning(self, value):
+        super().add_at_beginning(value)  # wykonanie dla nadrzednej
+        if self.head.next_node is not None:
+            self.head.next_node.previous_node = (
+                self.head
+            )  # dopisujemy previousa tylko dla najnowszego wezla, bo poprzednie juz go posiadaja
+
+    def add_at_end(self, value):
+        old_tail = self.tail  # zapisujemy stary ogon...
+        super().add_at_end(value)
+
+        if old_tail is not None:
+            self.tail.previous_node = old_tail  # ...wlasnie po to
+
+    def remove_from_beginning(self):
+        removed_value = super().remove_from_beginning()
+        if self.head is not None:
+            self.head.previous_node = None
+        return removed_value
+
+    def remove_from_end(self):
+        removed_value = super().remove_from_end()
+        return removed_value
+
+    def remove_value(self, value):
+        
