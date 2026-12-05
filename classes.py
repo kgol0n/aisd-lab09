@@ -143,9 +143,7 @@ class DoublyLinkedList(SinglyLinkedList):
             self.head.previous_node = None
         return removed_value
 
-    def remove_from_end(self):
-        removed_value = super().remove_from_end()
-        return removed_value
+    # remove_from_end() dziedziczy po SinglyLinkedList
 
     def remove_value(self, value):
         # pusta lista
