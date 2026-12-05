@@ -179,3 +179,15 @@ class DoublyLinkedList(SinglyLinkedList):
             wynik.append(current.value)
             current = current.previous_node
         return wynik
+
+
+class CircularSinglyLinkedList(SinglyLinkedList):
+    def add_at_beginning(self, value):
+        super().add_at_beginning(value)
+        self.head.previous_node = self.tail
+        self.tail.next_node = self.head
+
+    def add_at_end(self, value):
+        super().add_at_end(value)
+        self.head.previous_node = self.tail
+        self.tail.next_node = self.head
