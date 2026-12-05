@@ -184,6 +184,62 @@ class DoublyLinkedList(SinglyLinkedList):
 class CircularSinglyLinkedList(SinglyLinkedList):
     def add_at_beginning(self, value):
         super().add_at_beginning(value)
+        self.tail.next_node = self.head
+
+    def add_at_end(self, value):
+        super().add_at_end(value)
+        self.tail.next_node = self.head
+
+    def remove_from_beginning(self):
+        if self.head is None:
+            return None
+        # mozna "przerwac" cykl, zadzialac tak jak na zwyklej liscie jednokierunkowej i potem zlozyc ponownie
+        self.tail.next_node = None  # rozrywam cykl, wtedy lista na chwile stanie sie zwykla lista jednokierunkowa
+        removed_value = super().remove_from_beginning()
+        if self.head is not None:  # czy nie jest pusta?
+            self.tail.next_node = self.head
+        return removed_value
+
+    def remove_from_end(self):
+        if self.head is None:
+            return None
+        self.tail.next_node = None
+        removed_value = super().remove_from_end()
+        if self.head is not None:
+            self.tail.next_node = self.head
+        return removed_value
+
+    def remove_value(self, value):
+        if self.head is None:
+            return None
+        self.tail.next_node = None
+        removed_value = super().remove_value(value)
+        if self.head is not None:
+            self.tail.next_node = self.head
+        return removed_value
+
+    def find(self, value):
+        if self.head is None:
+            return None
+        self.tail.next_node = None
+        wynik = super().find(value)
+        self.tail.next_node = self.head
+        return wynik
+
+    def to_list(self):
+        if self.head is None:
+            return []
+        self.tail.next_node = None
+        wynik = super().to_list()
+        self.tail.next_node = self.head
+        return wynik
+
+    # oczywiscie count_elements() jest dziedziczone
+
+
+class CircularDoublyLinkedList(DoublyLinkedList):
+    def add_at_beginning(self, value):
+        super().add_at_beginning(value)
         self.head.previous_node = self.tail
         self.tail.next_node = self.head
 
@@ -191,3 +247,71 @@ class CircularSinglyLinkedList(SinglyLinkedList):
         super().add_at_end(value)
         self.head.previous_node = self.tail
         self.tail.next_node = self.head
+
+    def remove_from_beginning(self):
+        if self.head is None:
+            return None
+
+        # rozciecie cyklu
+        self.head.previous_node = None
+        self.tail.next_node = None
+
+        removed_value = super().remove_from_beginning()
+        if self.head is not None:
+            self.tail.next_node = self.head
+            self.head.previous_node = self.tail
+        return removed_value
+
+    def remove_from_end(self):
+        if self.head is None:
+            return None
+        self.head.previous_node = None
+        self.tail.next_node = None
+
+        removed_value = super().remove_from_end()
+        if self.head is not None:
+            self.tail.next_node = self.head
+            self.head.previous_node = self.tail
+        return removed_value
+
+    def remove_value(self, value):
+        if self.head is None:
+            return None
+        self.head.previous_node = None
+        self.tail.next_node = None
+        removed_value = super().remove_value(value)
+        if self.head is not None:
+            self.tail.next_node = self.head
+            self.head.previous_node = self.tail
+        return removed_value
+
+    def find(self, value):
+        if self.head is None:
+            return None
+        self.head.previous_node = None
+        self.tail.next_node = None
+        found_value = super().find(value)
+        self.tail.next_node = self.head
+        self.head.previous_node = self.tail
+        return found_value
+
+    def to_list(self):
+        if self.head is None:
+            return []
+        self.head.previous_node = None
+        self.tail.next_node = None
+        wynik = super().to_list()
+        self.tail.next_node = self.head
+        self.head.previous_node = self.tail
+        return wynik
+
+    # metoda count_elements() jest dziedziczona z DoublyLinkedList
+    def to_list_reverse(self):
+        if self.head is None:
+            return []
+        self.head.previous_node = None
+        self.tail.next_node = None
+        wynik = super().to_list_reverse()
+        self.tail.next_node = self.head
+        self.head.previous_node = self.tail
+        return wynik
