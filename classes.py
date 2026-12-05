@@ -148,4 +148,27 @@ class DoublyLinkedList(SinglyLinkedList):
         return removed_value
 
     def remove_value(self, value):
-        
+        # pusta lista
+        if self.head is None:
+            return None
+        # lista n-elementowa
+        current = self.head
+        next_node = current.next_node
+        if current.value == value:
+            return self.remove_from_beginning()
+        while next_node is not None:
+            if next_node.next_node is not None:
+                if next_node.value == value:
+                    removed_value = next_node.value
+                    next_node.next_node.previous_node = current
+                    current.next_node = next_node.next_node
+                    self.size -= 1
+                    return removed_value
+                else:
+                    current = next_node
+                    next_node = current.next_node
+            elif next_node.next_node is None:
+                if next_node.value == value:
+                    return self.remove_from_end()
+                else:
+                    return None
