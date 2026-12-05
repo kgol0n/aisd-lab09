@@ -172,3 +172,12 @@ class DoublyLinkedList(SinglyLinkedList):
                     return self.remove_from_end()
                 else:
                     return None
+
+    # metody find(), to_list() oraz count_elements() dziedzicza po liscie jednokierunkowej
+    def to_list_reverse(self):
+        wynik = []
+        current = self.tail
+        while current is not None:
+            wynik.append(current.value)
+            current = current.previous_node
+        return wynik
